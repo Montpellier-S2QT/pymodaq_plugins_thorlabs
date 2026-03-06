@@ -23,7 +23,7 @@ class DAQ_Move_PRM1Z8_pylablib(DAQ_Move_base):
     _controller_units = '°'
     is_multiaxes = False
     _stage_names = []
-    _epsilon = 0.005
+    _epsilon = 0.05
     _dvc = Thorlabs.list_kinesis_devices()
     #serialnumbers = [d[0] for d in _dvc if d[1] == 'APT DC Motor Controller']
     serialnumbers = [d[0] for d in _dvc]
