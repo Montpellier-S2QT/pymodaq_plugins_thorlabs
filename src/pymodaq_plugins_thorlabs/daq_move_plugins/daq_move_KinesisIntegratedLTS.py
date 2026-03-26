@@ -3,17 +3,17 @@ from pymodaq_utils.logger import set_logger, get_module_name
 from pymodaq_utils.utils import ThreadCommand
 from pymodaq_gui.parameter import Parameter
 
-from pymodaq_plugins_thorlabs.hardware.kinesis import serialnumbers_integrated_stepper, IntegratedStepper
+from pymodaq_plugins_thorlabs.hardware.kinesis import serialnumbers_integrated_LTS, IntegratedLongTravelStage
 
 
 logger = set_logger(get_module_name(__file__))
 
 
-class DAQ_Move_KinesisIntegratedStepper(DAQ_Move_base):
+class DAQ_Move_KinesisIntegratedLTS(DAQ_Move_base):
     """
 
     """
-    _controller_units = '°'
+    _controller_units = 'mm'
     _epsilon = 0.05
 
     is_multiaxes = False
@@ -22,25 +22,29 @@ class DAQ_Move_KinesisIntegratedStepper(DAQ_Move_base):
 
     params = [{'title': 'Controller ID:', 'name': 'controller_id', 'type': 'str', 'value': '', 'readonly': True},
               {'title': 'Serial number:', 'name': 'serial_number', 'type': 'list',
-               'limits': serialnumbers_integrated_stepper},
+               'limits': serialnumbers_integrated_LTS},
               {'title': 'Backlash:', 'name': 'backlash', 'type': 'float', 'value': 0, },
               ] + comon_parameters_fun(is_multiaxes, axis_names=stage_names, epsilon=_epsilon)
 
     def ini_attributes(self):
-        self.controller: IntegratedStepper = None
+        self.controller: IntegratedLTS = None
         self.settings.child('bounds', 'is_bounds').setValue(True)
-        self.settings.child('bounds', 'max_bound').setValue(360)
+        self.settings.child('bounds', 'max_bound').setValue(300)
         self.settings.child('bounds', 'min_bound').setValue(0)
 
     def commit_settings(self, param):
         if param.name() == 'backlash':
             self.controller.backlash = param.value()
 
+        if param.name() == 'serial_number':
+            self.controller.close()
+            self.controller.connect(self.settings['serial_number'])
+
     def ini_stage(self, controller=None):
         """
         """
         if self.is_master:
-            self.controller = IntegratedStepper()
+            self.controller = IntegratedLTS()
             self.controller.connect(self.settings['serial_number'])
         else:
             self.controller = controller

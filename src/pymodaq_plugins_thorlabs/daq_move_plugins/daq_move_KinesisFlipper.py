@@ -34,6 +34,10 @@ class DAQ_Move_KinesisFlipper(DAQ_Move_base):
         if param.name() == 'backlash':
             self.controller.backlash = param.value()
 
+        if param.name() == 'serial_number':
+            self.controller.close()
+            self.controller.connect(self.settings['serial_number'])
+
     def ini_stage(self, controller=None):
         """
         """

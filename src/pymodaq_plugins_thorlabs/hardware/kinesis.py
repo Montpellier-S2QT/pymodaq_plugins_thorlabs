@@ -38,7 +38,8 @@ Device.DeviceManagerCLI.BuildDeviceList()
 
 # Then, get serial numbers for each category
 _sn_list = lambda prefix: [str(sn) for sn in Device.DeviceManagerCLI.GetDeviceList(prefix)]
-serialnumbers_integrated_stepper = _sn_list(Integrated.CageRotator.DevicePrefix)
+serialnumbers_integrated_LTS = _sn_list(Integrated.LongTravelStage.DevicePrefix)
+serialnumbers_integrated_CR = _sn_list(Integrated.CageRotator.DevicePrefix)
 serialnumbers_flipper = _sn_list(FilterFlipper.FilterFlipper.DevicePrefix)
 serialnumbers_brushless = _sn_list(BrushlessMotorCLI.BenchtopBrushlessMotor.DevicePrefix)
 serialnumbers_piezo = _sn_list(KCubePiezo.KCubePiezo.DevicePrefix)
@@ -138,8 +139,8 @@ class Kinesis:
         return units
 
 
-class IntegratedStepper(Kinesis):
-    """ Specific Kinesis class for Integrated Stepper motor"""
+class IntegratedCR(Kinesis):
+    """ Specific Kinesis class for Integrated Cage Rotator motor"""
 
     default_units = '°'
 
@@ -148,7 +149,7 @@ class IntegratedStepper(Kinesis):
         self._device: Integrated.CageRotator = None
 
     def connect(self, serial: int):
-        if serial in serialnumbers_integrated_stepper:
+        if serial in serialnumbers_integrated_CR:
             self._device = Integrated.CageRotator.CreateCageRotator(serial)
             super().connect(serial)
             if not (self._device.IsSettingsInitialized()):
@@ -160,6 +161,33 @@ class IntegratedStepper(Kinesis):
 
     def get_position(self, **kwargs):
         return Decimal.ToDouble(self._device.ContinuousRotationPosition)
+
+    def get_units(self, *args, **kwargs) -> str:
+        return super().get_units()
+
+
+class IntegratedLTS(Kinesis):
+    """ Specific Kinesis class for Integrated Long Travel Stage motor"""
+
+    default_units = 'mm'
+
+    def __init__(self):
+        super().__init__()
+        self._device: Integrated.LongTravelStage = None
+
+    def connect(self, serial: int):
+        if serial in serialnumbers_integrated_LTS:
+            self._device = Integrated.LongTravelStage.CreateLongTravelStage(serial)
+            super().connect(serial)
+            if not (self._device.IsSettingsInitialized()):
+                raise (Exception("no Stage Connected"))
+            else:
+                self._device.LoadMotorConfiguration(serial)
+        else:
+            raise ValueError('Invalid Serial Number')
+
+    def get_position(self, **kwargs):
+        return Decimal.ToDouble(self._device.Position)
 
     def get_units(self, *args, **kwargs) -> str:
         return super().get_units()
