@@ -15,13 +15,12 @@ description = 'Set of PyMoDAQ plugins for instruments from Thorlabs (Kinesis K10
 dependencies = [
     "pythonnet",
     "pywin32",
-    "nicelib",
-    "instrumental-lib",
-    "pylablib==1.4.1",
+    "pylablib",
     'pymodaq>=5.1.10',
     'opencv-python',
     'elliptec',
     'pymodaq_utils',
+    'pymodaq_plugins_utils>=5.0.4',
 ]
 
 authors = [
