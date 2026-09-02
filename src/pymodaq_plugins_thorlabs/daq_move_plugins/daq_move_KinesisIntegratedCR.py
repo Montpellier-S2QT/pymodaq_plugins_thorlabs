@@ -27,7 +27,7 @@ class DAQ_Move_KinesisIntegratedCR(DAQ_Move_base):
               ] + comon_parameters_fun(is_multiaxes, axis_names=stage_names, epsilon=_epsilon)
 
     def ini_attributes(self):
-        self.controller: IntegratedCR = None
+        self.controller: IntegratedCageRotator = None
         self.settings.child('bounds', 'is_bounds').setValue(True)
         self.settings.child('bounds', 'max_bound').setValue(360)
         self.settings.child('bounds', 'min_bound').setValue(0)
@@ -44,7 +44,7 @@ class DAQ_Move_KinesisIntegratedCR(DAQ_Move_base):
         """
         """
         if self.is_master:
-            self.controller = IntegratedCR()
+            self.controller = IntegratedCageRotator()
             self.controller.connect(self.settings['serial_number'])
         else:
             self.controller = controller

@@ -139,7 +139,7 @@ class Kinesis:
         return units
 
 
-class IntegratedCR(Kinesis):
+class IntegratedCageRotator(Kinesis):
     """ Specific Kinesis class for Integrated Cage Rotator motor"""
 
     default_units = '°'
@@ -166,7 +166,7 @@ class IntegratedCR(Kinesis):
         return super().get_units()
 
 
-class IntegratedLTS(Kinesis):
+class IntegratedLongTravelStage(Kinesis):
     """ Specific Kinesis class for Integrated Long Travel Stage motor"""
 
     default_units = 'mm'

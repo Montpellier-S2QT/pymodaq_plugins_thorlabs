@@ -27,7 +27,7 @@ class DAQ_Move_KinesisIntegratedLTS(DAQ_Move_base):
               ] + comon_parameters_fun(is_multiaxes, axis_names=stage_names, epsilon=_epsilon)
 
     def ini_attributes(self):
-        self.controller: IntegratedLTS = None
+        self.controller: IntegratedLongTravelStage = None
         self.settings.child('bounds', 'is_bounds').setValue(True)
         self.settings.child('bounds', 'max_bound').setValue(300)
         self.settings.child('bounds', 'min_bound').setValue(0)
@@ -44,7 +44,7 @@ class DAQ_Move_KinesisIntegratedLTS(DAQ_Move_base):
         """
         """
         if self.is_master:
-            self.controller = IntegratedLTS()
+            self.controller = IntegratedLongTravelStage()
             self.controller.connect(self.settings['serial_number'])
         else:
             self.controller = controller
